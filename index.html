@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentiment Analysis | DS Task 05</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#020617;color:#e2e8f0;padding:16px}
+.box{max-width:480px;margin:0 auto}
+h1{text-align:center;font-size:25px;margin:10px 0 4px;line-height:1.2} h1 span{color:#22c55e}
+.sub{text-align:center;color:#94a3b8;font-size:11px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:16px;margin-top:12px}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:#020617;border:1px solid #1e293b;border-radius:12px;padding:10px;text-align:center}
+.stat b{font-size:15px;display:block}.stat span{font-size:11px;color:#94a3b8}
+.barRow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.barLabel{width:90px;font-size:11px}
+.barTrack{flex:1;height:28px;background:#020617;border:1px solid #1e293b;border-radius:999px;overflow:hidden}
+.barFill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:800;font-size:11px;color:#000}
+.barVal{width:40px;text-align:right;font-weight:800;font-size:12px}
+label{font-size:12px;color:#94a3b8;display:block;margin-top:12px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;background:#020617;color:#fff;border:1px solid #334155;margin-top:5px}
+.btnRow{display:flex;gap:8px;margin-top:14px}
+.btnRow button{flex:1;padding:13px;border:none;border-radius:999px;font-weight:800;cursor:pointer}
+.btnP{background:#22c55e;color:#000}.btnR{background:#1e293b;color:#fff}
+.result{margin-top:14px;padding:14px;border-radius:12px;text-align:center;display:none}
+.result b{font-size:18px}
+.foot{text-align:center;color:#64748b;font-size:11px;margin:14px 0}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Sentiment <span>Analysis</span></h1>
+<p class="sub">DS Task 05 • What People Really Think</p>
+
+<div class="card">
+<div class="stats">
+<div class="stat"><b>5000</b><span>Posts</span></div>
+<div class="stat"><b>35%</b><span>Positive</span></div>
+<div class="stat"><b>~35%</b><span>Negative</span></div>
+</div>
+<h3 style="margin-top:14px">😡 % Negative by Brand</h3>
+<div class="barRow"><span class="barLabel">MTN</span><div class="barTrack"><div class="barFill" style="width:100%;background:#ef4444">42%</div></div><span class="barVal">42%</span></div>
+<div class="barRow"><span class="barLabel">GTBank</span><div class="barTrack"><div class="barFill" style="width:90%;background:#fb923c">38%</div></div><span class="barVal">38%</span></div>
+<div class="barRow"><span class="barLabel">Lagos Govt</span><div class="barTrack"><div class="barFill" style="width:81%;background:#facc15">34%</div></div><span class="barVal">34%</span></div>
+<div class="barRow"><span class="barLabel">Airtel</span><div class="barTrack"><div class="barFill" style="width:71%;background:#a3e635">30%</div></div><span class="barVal">30%</span></div>
+<div class="barRow"><span class="barLabel">Dangote</span><div class="barTrack"><div class="barFill" style="width:55%;background:#22c55e">23%</div></div><span class="barVal">23%</span></div>
+<p style="font-size:12px;color:#94a3b8;line-height:1.7;margin-top:12px"><b style="color:#fff">Pattern:</b> Price / Charges + Customer Service = Most Negative. Product Quality = Most Positive. Negative posts get MORE likes (outrage).</p>
+</div>
+
+<div class="card">
+<h3>💬 Check Sentiment of Any Post</h3>
+<label>Type a Post / Comment (e.g. "MTN network is terrible, I hate it")</label>
+<textarea id="text" rows="3" placeholder="Type something people would post..."></textarea>
+<label>Brand / Topic</label>
+<select id="brand"><option>MTN</option><option>GTBank</option><option>Dangote</option><option>Airtel</option><option>Lagos Govt</option><option>Nollywood</option><option>General</option></select>
+<div class="btnRow"><button class="btnP" onclick="check()">Check Sentiment</button><button class="btnR" onclick="resetForm()">Reset</button></div>
+<div id="res" class="result"></div>
+<p style="font-size:11px;color:#64748b;margin-top:10px">Try: "I love this" → Positive | "This is terrible, worst ever" → Negative | "It is okay" → Neutral</p>
+</div>
+<p class="foot">© 2026 Brownson Success • DS Task 05 • Sentiment Analysis</p>
+</div>
+<script>
+function check(){
+  let t=document.getElementById('text').value.toLowerCase();
+  if(!t.trim()){ alert('Type a post first'); return; }
+  let pos=['love','great','amazing','excellent','best','good','happy','awesome','fantastic','perfect','nice','enjoy','proud','beautiful','fast','reliable'];
+  let neg=['hate','terrible','worst','bad','awful','useless','angry','disappointed','frustrated','slow','expensive','scam','fail','broken','poor','annoying','never','rubbish'];
+  let p=0,n=0;
+  pos.forEach(w=>{ if(t.includes(w)) p++; });
+  neg.forEach(w=>{ if(t.includes(w)) n++; });
+  let res=document.getElementById('res'); res.style.display='block';
+  if(n>p){ res.style.background='#450a0a'; res.style.border='1px solid #ef4444'; res.innerHTML='<b>😡 NEGATIVE</b><p style="font-size:12px;color:#94a3b8;margin-top:4px">Found '+n+' negative word(s). This post will likely get high engagement — outrage spreads fast.</p>'; }
+  else if(p>n){ res.style.background='#052e16'; res.style.border='1px solid #22c55e'; res.innerHTML='<b>😍 POSITIVE</b><p style="font-size:12px;color:#94a3b8;margin-top:4px">Found '+p+' positive word(s). People love this. Brand should repost it.</p>'; }
+  else { res.style.background='#422006'; res.style.border='1px solid #facc15'; res.innerHTML='<b>😐 NEUTRAL</b><p style="font-size:12px;color:#94a3b8;margin-top:4px">No strong emotion. Just information / question.</p>'; }
+}
+function resetForm(){ document.getElementById('text').value=''; document.getElementById('res').style.display='none'; }
+</script>
+</body>
+</html>
